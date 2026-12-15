@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Report Agent case study</title>
+<meta name="description" content="AI Report Agent: from dashboards that show numbers to answers.">
+<link rel="canonical" href="https://haduy.in/ai-report/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Report Agent case study">
+<meta property="og:description" content="AI Report Agent: from dashboards that show numbers to answers.">
+<meta property="og:url" content="https://haduy.in/ai-report/">
+<meta property="og:image" content="https://haduy.in/assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23030A0A%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 fill=%22%2336F4A4%22 text-anchor=%22middle%22%3EDH%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#000000;font:420 17px/1.55 Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,Helvetica,Arial,sans-serif;font-weight:330;letter-spacing:-0.012em;margin:0}
+strong,b{font-weight:550}
+a{color:#000000}a:hover{color:#303030}
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+figcaption{font-size:14px;color:#616161}
+.prose{max-width:720px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:18px}
+.prose p{margin:0;color:#303030}
+.wide{max-width:1240px;margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(.985)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .55s cubic-bezier(.2,.7,.2,1) both}
+.pg h1{animation:up .9s .12s cubic-bezier(.2,.7,.2,1) both}
+.pg h1 ~ *{animation:up .9s .26s cubic-bezier(.2,.7,.2,1) both}
+.pg h1 ~ * ~ *{animation-delay:.38s}
+@supports (animation-timeline: view()){
+.pg h2,.pg figure,.pg .card,.pg dl ~ *{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+.pg a{transition:color .2s ease,background-color .2s ease,opacity .2s ease,transform .2s ease}
+.pg header nav a:hover{opacity:.72}
+.pg .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .2s ease}
+.pg .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.pg a:active{transform:scale(.98)}
+.pg .card img,.pg figure img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pg .card:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="portfolio-type-v11">
+/* Portfolio typography v1.1 — editorial hierarchy */
+:root{--type-display:clamp(38px,5.5vw,68px);--type-section:clamp(28px,3.5vw,42px);--type-subheading:clamp(20px,2vw,24px);--type-body:17px;--type-caption:14px}
+body{font-size:var(--type-body);font-weight:400;line-height:1.65}
+.pg h1{font-size:var(--type-display)!important;font-weight:550!important;line-height:1.08!important;letter-spacing:-.045em;overflow-wrap:break-word}
+.pg h2{font-size:var(--type-section)!important;font-weight:550!important;line-height:1.18!important;letter-spacing:-.03em;overflow-wrap:break-word}
+.pg h3{font-size:var(--type-subheading)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.018em}
+.pg h2[style*="104px"]{font-size:clamp(56px,8vw,104px)!important;font-weight:600!important;line-height:1!important;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.pg footer h2{font-size:clamp(28px,3.5vw,44px)!important;font-weight:500!important;line-height:1.15!important}
+.pg .card h3{font-size:clamp(23px,2.6vw,30px)!important;line-height:1.2!important}
+.pg .card{gap:10px}
+.pg .card>p:first-of-type{font-size:13px!important;font-weight:500;line-height:1.45;margin-top:6px!important}
+.pg .card>p:last-child{font-size:16px;line-height:1.65}
+.pg .prose p{line-height:1.7}
+.pg .prose h3{margin-top:12px!important}
+.pg dt,.pg figcaption{font-size:var(--type-caption)!important;line-height:1.5;font-weight:400}
+.pg dd{font-size:16px;font-weight:600!important;line-height:1.45}
+.pg dd[style*="#000000"]{font-weight:650!important}
+.pg strong,.pg b{font-weight:650}
+.pg header nav{font-size:14px!important}
+.pg footer a,.pg footer span{line-height:1.5}
+@media(max-width:600px){:root{--type-display:clamp(34px,8.5vw,44px);--type-section:clamp(26px,6vw,32px);--type-body:16px}.pg .card h3{font-size:23px!important}.pg h1{max-width:100%!important}}
+</style>
+</head>
+<body>
+<div class="pg">
+
+<div style="background: #000000"><header style="max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+  <a href="/" style="font-weight: 600; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: #FFFFFF">Duy Ha</a>
+  <nav style="display: flex; gap: 24px; align-items: center; font-size: 15px; font-weight: 500">
+    <a href="/" style="text-decoration: none; color: #FFFFFF">Work</a>
+    <a href="/about/" style="text-decoration: none; color: #FFFFFF">About</a>
+    <a href="#contact" style="text-decoration: none; color: #000000; background: #FFFFFF; border-radius: 9999px; padding: 10px 18px; font-weight: 550">Contact</a>
+  </nav>
+</header></div>
+
+<section class="wide" style="padding-top: 56px; display: flex; flex-direction: column; gap: 24px">
+  <a href="/" style="font-size: 15px; font-weight: 500; text-decoration: none; color: #616161">← All work</a>
+  <h1 style="font-size: clamp(40px, 6vw, 72px); line-height: 1.02; font-weight: 330; max-width: 16ch">From dashboards that show numbers to reports that explain them</h1>
+  <dl style="margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px 32px; border-top: 1px solid #E3E3E3; padding-top: 24px">
+    <div><dt style="font-size: 14px; color: #616161">Project</dt><dd style="margin: 4px 0 0; font-weight: 550">AI Report Agent, OneMobile</dd></div>
+    <div><dt style="font-size: 14px; color: #616161">My role</dt><dd style="margin: 4px 0 0; font-weight: 550">Senior Product Designer, system design</dd></div>
+    <div><dt style="font-size: 14px; color: #616161">Worked with</dt><dd style="margin: 4px 0 0; font-weight: 550">PM, engineering, data</dd></div>
+    <div><dt style="font-size: 14px; color: #616161">Result</dt><dd style="margin: 4px 0 0; font-weight: 550; color: #000000">A reusable AI report system</dd></div>
+  </dl>
+</section>
+
+<section class="wide" style="padding-top: 48px">
+  <img src="/assets/card-ai.webp" alt="AI report summary cards beside a mobile AI report assistant" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #111">
+</section>
+
+<section class="prose" style="padding-top: 96px">
+  <h2 style="font-size: 36px; line-height: 1.1; font-weight: 330">The problem</h2>
+  <p>Merchants could see what changed in their dashboards, but not why it changed or what to do about it. Manual analysis took time and data skills most of them did not have. And they distrusted automation that could not explain its own logic.</p>
+</section>
+
+<section class="prose" style="padding-top: 96px">
+  <h2 style="font-size: 36px; line-height: 1.1; font-weight: 330">A system, not a feature</h2>
+  <p>Instead of one AI screen, I designed a system for AI-generated reports that every surface could reuse. Four rules held it together:</p>
+  <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #303030">
+    <li><strong style="color: #000000">Outcome first.</strong> Every insight leads to understanding or to an action.</li>
+    <li><strong style="color: #000000">Written for people.</strong> Reports read like a colleague wrote them, not an analyst.</li>
+    <li><strong style="color: #000000">Trust by design.</strong> The AI explains itself and flags uncertainty instead of sounding sure.</li>
+    <li><strong style="color: #000000">Low effort.</strong> Insights arrive with little or no prompting.</li>
+  </ul>
+</section>
+
+<section class="wide" style="padding-top: 96px; display: flex; flex-direction: column; gap: 32px">
+  <div style="max-width: 720px; display: flex; flex-direction: column; gap: 18px">
+    <h2 style="font-size: 36px; line-height: 1.1; font-weight: 330">Use cases, sorted by how often they happen</h2>
+    <p style="margin: 0; color: #303030">I ranked every use case by how many merchants need it and how often. The frequent ones had to work with zero input; the rare ones only had to fit the system later.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+    <div style="background: #0E0E10; color: #FFFFFF; border: 1px solid #19272A; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 550; color: #36F4A4">Most people, most of the time</span>
+      <h3 style="font-size: 22px; font-weight: 400; color: #FFFFFF">Builds the habit</h3>
+      <p style="margin: 0; color: #A1A1AA">Weekly summaries, week-over-week comparisons, KPI changes with likely causes, quick recommendations with their rationale.</p>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E3E3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 550; color: #616161">Most people, a few times</span>
+      <h3 style="font-size: 22px; font-weight: 400">Proves the value</h3>
+      <p style="margin: 0; color: #303030">A first audit of 30–60 days of history, sales-drop investigations, custom metric alerts, one-click export to email or PDF.</p>
+    </div>
+    <div style="background: #FFFFFF; border: 1px dashed #CACACA; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 550; color: #616161">Few people, a few times</span>
+      <h3 style="font-size: 22px; font-weight: 400">Shapes the future</h3>
+      <p style="margin: 0; color: #303030">Cross-product insights and short-term forecasts. Out of scope at first, but the system was designed to take them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prose" style="padding-top: 96px">
+  <h2 style="font-size: 36px; line-height: 1.1; font-weight: 330">The components</h2>
+  <p>Narrative KPI cards pair a chart with a plain explanation. Action cards make a specific suggestion, such as raising a budget by 5%. Confidence and explanation layers show how sure the AI is and why. Quick actions let a merchant view, schedule or export a report. Each component works across dashboards, email and future AI surfaces.</p>
+</section>
+<section class="wide" style="padding-top: 40px; display: flex; flex-direction: column; gap: 40px">
+  <figure>
+    <img src="/assets/ai-system.webp" alt="AI report component system: KPI cards, action cards and confidence labels" style="display: block; width: 100%; aspect-ratio: 2100 / 1011; border-radius: 16px; border: 1px solid #E3E3E3">
+    <figcaption>The AI report component system.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/ai-screens.webp" alt="AI report assistant in the web admin and on mobile" style="display: block; width: 100%; aspect-ratio: 2100 / 1011; border-radius: 16px; border: 1px solid #E3E3E3">
+    <figcaption>The assistant in the admin and on mobile.</figcaption>
+  </figure>
+</section>
+
+<section class="wide" style="padding-top: 72px">
+  <div style="background: #F5F5F5; border-radius: 16px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 40px">
+    <p style="margin: 0; font-size: 15px; font-weight: 550">The trade-off</p>
+    <p style="margin: 0; color: #303030; max-width: 62ch">Forecasting and cross-product insights stayed out of the first release. Keeping scope to the frequent use cases meant the core reports could work with zero input from merchants.</p>
+  </div>
+</section>
+
+<section style="margin-top: 96px; background: #030A0A; color: #FFFFFF">
+  <div class="wide" style="padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 56px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-size: 15px; font-weight: 550; color: #36F4A4">Outcome</p>
+      <h2 style="font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-weight: 330; color: #FFFFFF">The pattern for OneMobile's AI surfaces</h2>
+    </div>
+    <p style="margin: 0; font-size: 18px; color: #A1A1AA">The system set how OneMobile reports insights with AI: narrative first, confidence visible, every insight tied to an action. It was built to extend beyond reporting to other AI-driven decisions in the product.</p>
+  </div>
+</section>
+
+<section class="wide" style="padding-top: 72px; padding-bottom: 96px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
+  <a href="/repositioning/" style="font-weight: 500">← Product Repositioning</a>
+  <a href="/about/" style="font-size: 28px; font-weight: 550; text-decoration: none">Next: About me →</a>
+</section>
+
+<footer id="contact" style="background: #030A0A; color: #FFFFFF">
+  <div class="wide" style="padding-top: 88px; padding-bottom: 160px; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 56px; align-items: end">
+      <h2 style="font-size: clamp(36px, 5vw, 56px); line-height: 1.02; font-weight: 330; color: #FFFFFF">Hiring a senior product designer?</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px">
+        <a href="mailto:haduy9181@gmail.com" style="color: #FFFFFF">haduy9181@gmail.com</a>
+        <span style="color: #A1A1AA">+84 886 246 859</span>
+        <a href="https://www.linkedin.com/in/haduy/" style="color: #FFFFFF">linkedin.com/in/haduy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
