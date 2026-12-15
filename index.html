@@ -43,35 +43,6 @@ html{scroll-behavior:smooth}
 .pg .card:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style id="portfolio-type-v11">
-/* Portfolio typography v1.1 — editorial hierarchy */
-:root{--type-display:clamp(38px,5.5vw,68px);--type-section:clamp(28px,3.5vw,42px);--type-subheading:clamp(20px,2vw,24px);--type-body:17px;--type-caption:14px}
-body{font-size:var(--type-body);font-weight:400;line-height:1.65}
-.pg h1{font-size:var(--type-display)!important;font-weight:550!important;line-height:1.08!important;letter-spacing:-.045em;overflow-wrap:break-word}
-.pg h2{font-size:var(--type-section)!important;font-weight:550!important;line-height:1.18!important;letter-spacing:-.03em;overflow-wrap:break-word}
-.pg h3{font-size:var(--type-subheading)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.018em}
-.pg h2[style*="104px"]{font-size:clamp(56px,8vw,104px)!important;font-weight:600!important;line-height:1!important;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-.pg footer h2{font-size:clamp(28px,3.5vw,44px)!important;font-weight:500!important;line-height:1.15!important}
-.pg .card h3{font-size:clamp(23px,2.6vw,30px)!important;line-height:1.2!important}
-.pg .card{gap:10px}
-.pg .card>p:first-of-type{font-size:13px!important;font-weight:500;line-height:1.45;margin-top:6px!important}
-.pg .card>p:last-child{font-size:16px;line-height:1.65}
-.pg .prose p{line-height:1.7}
-.pg .prose h3{margin-top:12px!important}
-.pg dt,.pg figcaption{font-size:var(--type-caption)!important;line-height:1.5;font-weight:400}
-.pg dd{font-size:16px;font-weight:600!important;line-height:1.45}
-.pg dd[style*="#000000"]{font-weight:650!important}
-.pg strong,.pg b{font-weight:650}
-.pg header nav{font-size:14px!important}
-.pg footer a,.pg footer span{line-height:1.5}
-@media(max-width:600px){:root{--type-display:clamp(34px,8.5vw,44px);--type-section:clamp(26px,6vw,32px);--type-body:16px}.pg .card h3{font-size:23px!important}.pg h1{max-width:100%!important}}
-
-/* Home: distinguish positioning, supporting evidence and metadata */
-.pg h1{max-width:21ch!important}
-.pg h1 + div > p{font-size:clamp(18px,1.7vw,21px)!important;line-height:1.55!important;font-weight:400}
-.pg h1 + div > div > p{font-size:16px;line-height:1.65}
-#work > div:first-child > p{font-size:15px;line-height:1.6}
-</style>
 </head>
 <body>
 <div class="pg" style="min-height: 100vh">
@@ -112,7 +83,7 @@ body{font-size:var(--type-body);font-weight:400;line-height:1.65}
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 64px 40px">
     <a class="card" href="/design-system/" style="grid-column: 1 / -1">
-      <div style="overflow: hidden; border-radius: 16px; background: #F1F1F1"><img src="/assets/ds-card.webp" alt="Product section presets from the OneMobile v4 design system" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top"></div>
+      <div style="overflow: hidden; border-radius: 16px; background: #0B0C0D"><img src="/assets/ds-cover.webp" alt="OneMobile v4 design system: a store home screen and flash sale built from library components, with the admin config panel that drives them" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top"></div>
       <p style="margin: 0; font-size: 14px; color: #616161">Newest · Design system · AI · In development</p>
       <h3 style="font-size: 28px; line-height: 1.15; font-weight: 400">OneMobile v4 design system</h3>
       <p style="margin: 0; color: #303030; max-width: 60ch">A design system that designers, developers and AI agents read the same way: five layers, two tiers of tokens, and every option in one flat config.</p>
